@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Car Listings</title>
+    <link rel="stylesheet" href="car_listing.css">
+</head>
+
+<body>
+
+    <!-- Semantic Header -->
+    <header>
+        <h1>My Car Listings</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#cars" style=" "margin-left: 15px;">Available Cars</a>
+            <a href="#dubizzle">Dubizzle Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home">
+
+        <h2>Find Your Car</h2>
+
+        <!-- Labelled Filter Form -->
+         <!-- Explicity attachmentss or whatever we call it -->
+        <form action="#" method="get">
+
+            <label for="car-make">Select Car</label>
+            <select id="car-make" name="make">
+                <option value="all">All Cars</option>
+                <option value="nora">Nora</option>
+                <option value="brv">Honda BR-V</option>
+                <option value="civic">Honda Civic</option>
+            </select>
+
+            <label for="car-color">Select Color</label>
+            <select id="car-color" name="color">
+                <option value="all">All Colors</option>
+                <option value="white">White</option>
+                <option value="gray">Gray</option>
+                <option value="red">Red</option>
+            </select>
+
+            <button type="submit">Apply Filters</button>
+
+        </form>
+
+        <!-- Car Liistingss -->
+        <section id="cars" aria-labelledby="cars-heading">
+
+            <h2 id="cars-heading">Available Cars</h2>
+
+            <div class="car-grid">
+
+                <article class="car-card" tabindex="0">
+
+                     <img src="NORA-Micro-Electric-Car.webp" alt="White Nora electric car">
+
+                    <h3>Nora</h3>
+                    <p>Color: White</p>
+                    <p>Price: Contact for price</p>
+                </article>
+
+                <article class="car-card" tabindex="0">
+                    <img   src="images.jpeg"  alt="Gray Honda BR-V">
+
+                    <h3>Honda BRV</h3>
+                    <p>Color: Gray</p>
+                    <p>Price: Contact for price</p>
+                </article>
+
+                <article class="car-card" tabindex="0">
+                    <img   src="Civic-rs-red-front.webp" alt="Red Honda Civic">
+
+                    <h3>Honda Civicc</h3>
+                    <p>Color: Red</p>
+                    <p>Price: Contact for price</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="dubizzle" aria-labelledby="dubizzle-heading">
+
+            <h2 id="dubizzle-heading">Contact via Dubbizzle</h2>
+
+            <p>For more information or to inquire about a car, please contact us through Dubizzle.</p>
+
+            <a href="dubbizzle.com" target="_blank" >Visit our Dubizzle page</a>
+
+    </main>
+
+</body>
+</html>
