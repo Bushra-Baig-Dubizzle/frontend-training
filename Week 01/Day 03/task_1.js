@@ -1,5 +1,6 @@
 
 // TASK 1: Predict and run 15 snippets.
+// Run: node task-1-snippets.js
 
 console.log("\nTYPE COERCION");
 
@@ -13,7 +14,14 @@ console.log("5" - 2); // 3
 console.log(0 == false, 0 === false); // true, false
 
 // 4. Truthiness
-console.log(Boolean([]), Boolean("")); // true, false
+console.log(Boolean(0));         // false
+console.log(Boolean(1));         // true
+console.log(Boolean(""));        // false
+console.log(Boolean("Hello"));   // true
+console.log(Boolean(null));      // false
+console.log(Boolean(undefined)); // false
+console.log(Boolean([]));        // true
+console.log(Boolean({}));        // true
 
 // 5. Null vs undefined
 console.log(null == undefined, null === undefined); // true, false
@@ -21,96 +29,103 @@ console.log(null == undefined, null === undefined); // true, false
 
 console.log("\nHOISTING");
 
-// 6. var is hoisted and initialized with undefined
+
+
+
+// HOISTING
+
+// 6. var is hoisted
 console.log(hoistedVar); // undefined
 var hoistedVar = 10;
 
-// 7. let cannot be accessed before declaration (TDZ)
+// 7. let cannot be used before declaration
 try {
-    console.log(temporalLet);
-    let temporalLet = 10;
+    console.log(myName);
+    let myName = "Bushra";
 } catch (error) {
     console.log(error.name); // ReferenceError
 }
 
-// 8. Function declarations are hoisted
+// 8. Function declaration is hoisted
 sayHello();
 
 function sayHello() {
     console.log("Hello!");
 }
 
-// 9. Function expressions are not ready before assignment
+// 9. Function expression cannot be called before assignment
 try {
-    notReadyYet();
+    greet();
 } catch (error) {
     console.log(error.name); // TypeError
 }
 
-var notReadyYet = function () {
-    console.log("This runs after assignment.");
+var greet = function () {
+    console.log("Good morning!");
 };
 
-// 10. Local var is hoisted within its function
-var outerX = 10;
-
-function testHoisting() {
-    console.log(innerX); // undefined
-    var innerX = 20;
+// 10. Local var is hoisted inside a function
+function checkVariable() {
+    console.log(age); // undefined
+    var age = 25;
 }
 
-testHoisting();
+checkVariable();
 
 
 console.log("\nTHIS");
 
-// 11. Regular function gets this from the calling object
-const car11 = {
-    name: "Honda Civic",
-    showName: function () {
-        console.log(this.name); // Honda Civic
-    }
-};
-
-car11.showName();
-
-// 12. Arrow function does not have its own this
-const car12 = {
-    name: "Honda Civic",
-    showName: () => console.log(this.name)
-};
-
-car12.showName(); // undefined in this context
-
-// 13. Detached method loses its object context
-const car13 = {
-    name: "Honda Civic",
+// 11. Regular function uses this from the calling object
+const car1 = {
+    name: "Honda",
     showName: function () {
         console.log(this.name);
     }
 };
 
-const detachedShowName = car13.showName;
-detachedShowName(); // undefined (strict mode)
+car1.showName(); // Honda
+
+// 12. Arrow function does not have its own this
+const car2 = {
+    name: "Toyota",
+    showName: () => {
+        console.log(this.name);
+    }
+};
+
+car2.showName(); // undefined in this context
+
+// 13. Calling a method separately loses its object context
+const car3 = {
+    name: "BMW",
+    showName: function () {
+        console.log(this.name);
+    }
+};
+
+const showCar = car3.showName;
+showCar(); // undefined (in strict mode)
 
 // 14. Regular callback has its own this
-const car14 = {
-    name: "Honda Civic",
+const car4 = {
+    name: "Audi",
     showName: function () {
         setTimeout(function () {
-            console.log(this); // undefined in strict mode
+            console.log(this);
         }, 0);
     }
 };
 
-car14.showName();
+car4.showName();
 
-// 15. Arrow callback inherits this from the surrounding function
-const car15 = {
-    name: "Honda Civic",
+// 15. Arrow callback uses this from the surrounding function
+const car5 = {
+    name: "Suzuki",
     showName: function () {
-        setTimeout(() => console.log(this.name), 0);
+        setTimeout(() => {
+            console.log(this.name);
+        }, 0);
     }
 };
 
-car15.showName(); // Honda Civic (after a short delay)
+car5.showName(); // Suzuki
