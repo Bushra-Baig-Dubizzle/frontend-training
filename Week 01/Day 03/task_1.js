@@ -1,6 +1,5 @@
 
 // TASK 1: Predict and run 15 snippets.
-// Run: node task-1-snippets.js
 
 console.log("\nTYPE COERCION");
 
@@ -108,7 +107,7 @@ showCar(); // undefined (in strict mode)
 
 // 14. Regular callback has its own this
 const car4 = {
-    name: "Audi",
+    name: "BRBV",
     showName: function () {
         setTimeout(function () {
             console.log(this);
