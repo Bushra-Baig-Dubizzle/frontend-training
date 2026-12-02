@@ -22,11 +22,73 @@
     </nav>
 
     <main class="container">
-      <!-- Car listings content will go here -->
-      <section id="car-listings"></section>
+      <!-- Labelleed Filter form -->
+      <section id="filter-form" class="filter-form">
+        <div>
+          <h2>Filter Cars</h2>
+        </div>
+        <div>
+          <form>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required />
 
-      <!-- Content boxes go here -->
-      <section></section>
+            <label for="type">Type:</label>
+            <select id="type" name="type">
+              <option value="electric">Electric</option>
+              <option value="petrol">Petrol</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+
+            <button type="submit">Filter</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Car listings content will go here -->
+      <section class="car-listings-box">
+        <h1>Available Cars Listing</h1>
+        <div class="car-listings">
+          <div class="card" tabindex="0">
+            <img src="NORA-Micro-Electric-Car.webp" alt="Car 1" />
+            <div class="card-content">
+              <h3>Car 1</h3>
+              <p>Type: Electric</p>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0">
+            <img src="NORA-Micro-Electric-Car.webp" alt="Car 1" />
+            <div class="card-content">
+              <h3>Car 1</h3>
+              <p>Type: Electric</p>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0">
+            <img src="NORA-Micro-Electric-Car.webp" alt="Car 1" />
+            <div class="card-content">
+              <h3>Car 1</h3>
+              <p>Type: Electric</p>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0">
+            <img src="Civic-rs-red-front.webp" alt=CIVVIDDDD" />
+            <div class="card-content">
+              <h3>Car 1</h3>
+              <p>Type: Electric</p>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0">
+            <img src="images.jpeg" alt="Car 3" />
+            <div class="card-content">
+              <h3>Car 1</h3>
+              <p>Type: Electric</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <footer>
         <p>&copy; 2026 My Car Listings. All rights reserved Dubzielee labs.</p>
