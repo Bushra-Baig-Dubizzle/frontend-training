@@ -21,31 +21,91 @@ alert( `${title} ${width} ${height}` );
 showMenu(); // Menu 100 200
 
 <!-- =========================== -->
+
 https://javascript.info/destructuring-assignment#the-maximal-salary
 
 let salaries = {
-  "John": 100,
-  "Pete": 300,
-  "BRB": 500,
-  "ferfer": 500,
-  "Mary": 250
+"John": 100,
+"Pete": 300,
+"BRB": 500,
+"ferfer": 500,
+"Mary": 250
 };
 
 function topSalary(salaries) {
-  let max = 0;
-  let maxNames = [];
-  for (const [name, salary] of Object.entries(salaries)) {
-    if (salary > max) {
-      max = salary;
-      maxNames = [name];
-    } else if (salary === max) {
-      maxNames.push(name);
-    }
-  }
-  console.log(maxNames);
+let max = 0;
+let maxNames = [];
+for (const [name, salary] of Object.entries(salaries)) {
+if (salary > max) {
+max = salary;
+maxNames = [name];
+} else if (salary === max) {
+maxNames.push(name);
+}
+}
+console.log(maxNames);
 }
 
 topSalary(salaries);
+
+<!-- =========================== -->
+
+let arr = ["I", "go", "home"];
+
+delete arr[1]; // remove "go"
+
+But it will occupy space, only rmeove th value
+
+<!-- =========================== -->
+
+The arr.splice method is a Swiss army knife for arrays. It can do everything: insert, remove and replace elements.
+
+The syntax is:
+
+arr.splice(start[, deleteCount, elem1, ..., elemN])
+
+It modifies arr starting from the index start: removes deleteCount elements and then inserts elem1, ..., elemN at their place. Returns the array of removed elements.
+FYI =>> Negative indexes allowed
+
+<!-- =========================== -->
+
+Positive and negative indexes
+![alt text](image.png)
+
+<!-- =========================== -->
+
+Concat the arrays:
+
+Code | What are we passing?
+
+---
+
+concat([3, 4]) | One array
+concat([3, 4], [5, 6]) | Two arrays
+concat([3, 4], 5, 6) | One array + two individual numbers
+
+<!-- =========================== -->
+
+Symbol.isConcatSpreadable
+yeh bhi kuch ha.
+let arr = [1, 2];
+
+let arrayLike = {
+0: "something",
+1: "else",
+[Symbol.isConcatSpreadable]: true,
+length: 2
+};
+
+alert( arr.concat(arrayLike) ); // 1,2,something,else
+
+<!-- =========================== -->
+
+arr.filter(function(item, index, array)) => {}
+
+<!-- =========================== -->
+
+<!-- =========================== -->
 
 <!-- =========================== -->
 
