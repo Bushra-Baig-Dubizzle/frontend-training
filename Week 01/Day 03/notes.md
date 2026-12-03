@@ -101,7 +101,62 @@ alert( arr.concat(arrayLike) ); // 1,2,something,else
 
 <!-- =========================== -->
 
-arr.filter(function(item, index, array)) => {}
+arr.filter(function(item, index, array)) => {item => item.id < 3}
+
+<!-- =========================== -->
+
+Reduce:
+
+let value = arr.reduce(function(accumulator, item, index, array) {
+// ...
+}, [initial]);
+
+Example:
+
+let arr = [1, 2, 3, 4, 5];
+let result = arr.reduce((sum, current) => sum + current, 0);
+OR
+let result = arr.reduce((sum, current) => sum + current); //NO initial vlaue
+
+<!-- =========================== -->
+
+Array.isArray
+Arrays do not form a separate language type. They are based on objects.
+
+So typeof does not help to distinguish a plain object from an array:
+
+<!-- =========================== -->
+
+Skipping this topic => Most methods support “thisArg”
+
+<!-- =========================== -->
+
+function camelize(str) {
+let arr = str.split("-").filter(word => word !== "");
+
+return (arr.map((word, index) => {
+if (index === 0) return word;
+let lowercase = word.toLowerCase();
+let capitalised = lowercase[0].toUpperCase();
+let newWord = capitalised + lowercase.slice(1);
+return newWord //.join("");
+})).join("");
+}
+
+let a = camelize("-webkit-transition")
+
+console.log(a);
+
+<!-- =========================== -->
+
+let arr = [5, 3, 8, 1];
+
+function filterRange(arr, a, b) {
+return arr.filter(item => item >= a && item <=b)
+}
+
+let filtered = filterRange(arr, 1, 4);
+console.log(filtered);
 
 <!-- =========================== -->
 
@@ -115,6 +170,4 @@ arr.filter(function(item, index, array)) => {}
 
 <!-- =========================== -->
 
-<!-- =========================== -->
 
-<!-- =========================== -->

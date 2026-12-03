@@ -112,10 +112,3 @@ const car15 = {
 
 car15.showName(); // Honda Civic (after a short delay)
 
-// -========>
-let arr = [1, 2];
-
-// create an array from: arr and [3,4]
-console.log( arr.concat([3, 4]) ); // 1,2,3,4
-
-console.log( arr)
