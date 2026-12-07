@@ -1,9 +1,13 @@
-import React from 'react'
+import React from "react";
 
 const Footer = () => {
   return (
-    <div>Footer</div>
-  )
-}
+    <>
+      <footer id="dubizzle">
+        <p>© 2026 My Car Listings. All rights reserved Dubzielee labs.</p>
+      </footer>
+    </>
+  );
+};
 
-export default Footer
+export default Footer;
