@@ -3,12 +3,12 @@ import React from "react";
 const Header = () => {
   return (
     <>
-      <header class="header">
+      <header className="header">
         <p>Car Listings</p>
       </header>
 
-      <nav aria-label="Main navigation" class="nav-bar">
-        <ul class="nav-list">
+      <nav aria-label="Main navigation" className="nav-bar">
+        <ul className="nav-list">
           <li>
             <a href="#home">Home</a>
           </li>

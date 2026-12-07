@@ -9,11 +9,11 @@ import cars from "./utilities/data_dummy";
 import CarListing from "./components/CarListing";
 
 function App() {
-  const carsData = cars
+  const carsData = cars;
   return (
     <>
       <Header />
-<CarListing cars={carsData} />
+      <CarListing cars={carsData} />
       <Footer />
     </>
   );
