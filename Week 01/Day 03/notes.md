@@ -20,6 +20,9 @@ alert( `${title} ${width} ${height}` );
 
 showMenu(); // Menu 100 200
 
+p1)
+
+
 <!-- =========================== -->
 
 https://javascript.info/destructuring-assignment#the-maximal-salary
