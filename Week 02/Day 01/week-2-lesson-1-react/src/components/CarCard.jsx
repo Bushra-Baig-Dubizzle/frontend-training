@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 
 const CarCard = (props) => {
+  const [isFavourite, setIsFavourite] = useState(false);
   const car = props.car;
   console.log("CarCard rendered:", car.name);
-//   const [isFavourite, setIsFavourite] = useState(false);
   return (
     <>
       <div className="card" tabIndex="0">
@@ -13,9 +13,13 @@ const CarCard = (props) => {
           <h3>{car.name}</h3>
           <p>Type: {car.type}</p>
 
-          {/* <button type="button" className="favourite-btn">
-            Favourite
-          </button> this is for day 04 */}
+          <button
+            type="button"
+             className={`favourite-btn ${isFavourite ? "active" : ""}`}
+            onClick={() => setIsFavourite(!isFavourite)}
+          >
+            {isFavourite ? "Remove me - Favourite" : "Favourite Me"}
+          </button>
         </div>
       </div>
     </>
