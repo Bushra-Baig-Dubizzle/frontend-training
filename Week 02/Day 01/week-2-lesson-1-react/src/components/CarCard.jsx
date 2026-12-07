@@ -1,9 +1,24 @@
-import React from 'react'
+import React from "react";
 
-const CarCard = () => {
+const CarCard = (props) => {
+  const car = props.car;
+//   const [isFavourite, setIsFavourite] = useState(false);
   return (
-    <div>CarCard</div>
-  )
-}
+    <>
+      <div className="card" tabIndex="0">
+        <img src={car.image} alt={car.alt} />
 
-export default CarCard
+        <div className="card-content">
+          <h3>{car.name}</h3>
+          <p>Type: {car.type}</p>
+
+          {/* <button type="button" className="favourite-btn">
+            Favourite
+          </button> this is for day 04 */}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default CarCard;

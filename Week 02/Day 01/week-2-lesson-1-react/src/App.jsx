@@ -5,8 +5,10 @@ import viteLogo from "./assets/vite.svg";
 import "./App.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import cars from "./utilities/data_dummy";
 
 function App() {
+  const carsData = cars
   return (
     <>
       <Header />
