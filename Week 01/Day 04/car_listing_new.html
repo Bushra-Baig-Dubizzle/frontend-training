@@ -1,0 +1,132 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Car Listings</title>
+    <link rel="stylesheet" href="car_listing_new.css" />
+    <script src="car_listing_new.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <p>Car Listings</p>
+    </header>
+
+    <!-- Navigatsiomnd items go here -->
+    <nav aria-label="Main navigation" class="nav-bar">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#cars">Available Cars</a></li>
+        <li><a href="#dubizzle">Dubizzle Contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="container" id="home">
+      <!-- Labelled Filter form -->
+      <section id="filter-form" class="filter-form">
+        <div>
+          <h2>Filter Cars</h2>
+        </div>
+        <div>
+          <form id="filterForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" />
+
+            <label for="type">Type:</label>
+            <select id="type" name="type">
+              <option value="">All Types</option>
+              <option value="electric">Electric</option>
+              <option value="petrol">Petrol</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+
+            <button type="submit">Filter</button>
+            <button type="reset">Clear</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Car listings content will go here -->
+      <section class="car-listings-box" id="cars">
+        <h1>Available Cars Listing</h1>
+
+        <p id="resultsMessage" aria-live="polite"></p>
+
+        <div class="car-listings" id="carListings">
+
+          <div class="card" tabindex="0" data-id="1">
+            <img src="NORA-Micro-Electric-Car.webp" alt="White Nora Micro electric car" />
+
+            <div class="card-content">
+              <h3>Nora Micro</h3>
+              <p>Type: Electric</p>
+              <button type="button" class="favourite-btn" data-id="1">
+                 Favorrite
+              </button>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" data-id="2">
+            <img src="NORA-Micro-Electric-Car.webp" alt="Nora electric car" />
+
+            <div class="card-content">
+              <h3>Nora City</h3>
+              <p>Type: Electric</p>
+              <button type="button" class="favourite-btn" data-id="2">
+                 Favourite
+              </button>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" data-id="3">
+            <img src="Civic-rs-red-front.webp" alt="Red Honda Civic" />
+
+            <div class="card-content">
+              <h3>Honda Civic</h3>
+              <p>Type: Petrol</p>
+              <button type="button" class="favourite-btn" data-id="3">
+                 Favourite
+              </button>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" data-id="4">
+            <img src="images.jpeg" alt="Honda BRV" />
+
+            <div class="card-content">
+              <h3>Honda BRV</h3>
+              <p>Type: Petrol</p>
+              <button type="button" class="favourite-btn" data-id="4">
+                 Favourite
+              </button>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" data-id="5">
+            <img src="images.jpeg" alt="Toyota Prius" />
+
+            <div class="card-content">
+              <h3>Toyota Prius</h3>
+              <p>Type: Hybrid</p>
+              <button type="button" class="favourite-btn" data-id="5">
+                 Favourite
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Used for infinite scrolling -->
+        <div id="load-more"></div>
+
+      </section>
+
+      <footer id="dubizzle">
+        <p>&copy; 2026 My Car Listings. All rights reserved Dubzielee labs.</p>
+      </footer>
+
+    </main>
+  </body>
+</html>
