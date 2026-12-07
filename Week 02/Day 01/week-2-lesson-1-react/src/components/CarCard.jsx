@@ -12,6 +12,7 @@ const CarCard = (props) => {
         <div className="card-content">
           <h3>{car.name}</h3>
           <p>Type: {car.type}</p>
+          <p>Price: PKR {car.price.toLocaleString()}</p>
 
           <button
             type="button"
