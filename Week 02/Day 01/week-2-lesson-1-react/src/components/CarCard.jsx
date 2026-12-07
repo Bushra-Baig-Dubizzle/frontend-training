@@ -2,6 +2,7 @@ import React from "react";
 
 const CarCard = (props) => {
   const car = props.car;
+  console.log("CarCard rendered:", car.name);
 //   const [isFavourite, setIsFavourite] = useState(false);
   return (
     <>
