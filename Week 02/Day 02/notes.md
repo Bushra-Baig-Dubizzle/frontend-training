@@ -1,17 +1,13 @@
-*Initial render* 
+<!-- =========================== -->
 
-When your app starts, you need to trigger the initial render. Frameworks and sandboxes sometimes hide this code, but it’s done by calling createRoot with the target DOM node, and then calling its render method with your component:
+Local variables don’t persist between renders. When React renders this component a second time, it renders it from scratch—it doesn’t consider any changes to the local variables.
+Changes to local variables won’t trigger renders. React doesn’t realize it needs to render the component again with the new data.
+To update a component with new data, two things need to happen:
 
-```
-import { createRoot } from 'react-dom/client';
-
-const root = createRoot(document.getElementById('root'))
-root.render(<Image />);
-```
+Retain the data between renders.
+Trigger React to render the component with new data (re-rendering).
 
 <!-- =========================== -->
-After rendering is done and React updated the DOM, the browser will repaint the screen. Although this process is known as “browser rendering” AKA Painting
-
 
 <!-- =========================== -->
 
