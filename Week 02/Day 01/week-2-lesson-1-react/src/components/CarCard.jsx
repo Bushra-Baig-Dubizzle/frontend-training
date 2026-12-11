@@ -21,16 +21,9 @@ const CarCard = (props) => {
 
         <div className="card-content">
           <h3>{car.name}</h3>
-          <p>Type: {car.type}</p>
+          <p>Type: {car.type || "N/A"}</p>
+           <p>Make: {car.make || "N/A"}</p>
           <p>Price: PKR {car.price.toLocaleString()}</p>
-
-          {/* <button
-            type="button"
-            className={`favourite-btn ${isFavourite ? "active" : ""}`}
-            onClick={() => setIsFavourite(!isFavourite)}
-          >
-            {isFavourite ? "Remove me - Favourite" : "Favourite Me"}
-          </button> */}
 
           {isBackend ? (
             <button onClick={navigateToDetails(car.id)} type="button">

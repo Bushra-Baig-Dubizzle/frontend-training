@@ -45,7 +45,9 @@ const CarListing = () => {
 
   return (
     <>
-      <div>CarListing FE static</div>
+      <div>
+        <h2 style={{ color: "black" }}> CarListing FE static</h2>
+      </div>
 
       <CarFilter
         selectedMake={selectedMake}
@@ -61,10 +63,10 @@ const CarListing = () => {
 
       {/* Backend Cars */}
       <div style={{ marginTop: "50px" }}>
-        <h2>Cars From BE</h2>
+        <h2 style={{ color: "black" }}>Cars From BE</h2>
 
         {/* State 01 ALoding */}
-        {loading && <p>Loading cars from backend...</p>}
+        {loading && <p>LoÍading cars from backend...</p>}
 
         {/* State 02 Error */}
         {error && <p>Could not fetch cars from backend.</p>}
@@ -78,7 +80,7 @@ const CarListing = () => {
         {!loading && !error && (
           <div className="car-listings">
             {backendCarsData.map((car) => (
-              <CarCard key={car.id} car={car} isBackend={true}/>
+              <CarCard key={car.id} car={car} isBackend={true} />
             ))}
           </div>
         )}

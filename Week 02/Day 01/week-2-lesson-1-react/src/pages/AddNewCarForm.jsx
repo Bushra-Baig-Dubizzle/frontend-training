@@ -2,8 +2,10 @@ import { useState } from "react";
 import carValidationSchema from "../validations/validation";
 import { useFormik } from "formik";
 import api from "../utilities/apiClient";
+import { useNavigate } from "react-router-dom";
 
 const AddNewCarForm = () => {
+  const navigate = useNavigate()
   const handleSubmit = async (values, { resetForm }) => {
     const newCar = {
       name: values.name,
@@ -16,9 +18,10 @@ const AddNewCarForm = () => {
     const response = await api.post("/cars", newCar);
     alert("Car added successfully!");
     resetForm();
+    navigate('/')
   } catch (error) {
     alert(`Error! ${error.response?.data?.error || ''}`);
-  }Í
+  }
   };
 
   const formik = useFormik({
