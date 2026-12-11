@@ -3,6 +3,8 @@ import React, { useState } from "react";
 const CarCard = (props) => {
   const [isFavourite, setIsFavourite] = useState(false);
   const car = props.car;
+  const isBackend = props.isBackend;
+
   console.log("CarCard rendered:", car.name);
   return (
     <>
@@ -14,13 +16,26 @@ const CarCard = (props) => {
           <p>Type: {car.type}</p>
           <p>Price: PKR {car.price.toLocaleString()}</p>
 
-          <button
+
+          {/* <button
             type="button"
-             className={`favourite-btn ${isFavourite ? "active" : ""}`}
+            className={`favourite-btn ${isFavourite ? "active" : ""}`}
             onClick={() => setIsFavourite(!isFavourite)}
           >
             {isFavourite ? "Remove me - Favourite" : "Favourite Me"}
-          </button>
+          </button> */}
+
+          {isBackend ? (
+            <button type="button">View Car</button>
+          ) : (
+            <button
+              type="button"
+              className={`favourite-btn ${isFavourite ? "active" : ""}`}
+              onClick={() => setIsFavourite(!isFavourite)}
+            >
+              {isFavourite ? "Remove me - Favourite" : "Favourite Me"} 
+            </button>
+          )}
         </div>
       </div>
     </>

@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
-import CarCard from "./CarCard";
-import CarFilter from "./CarFilter";
+import CarCard from "../components/CarCard";
+import CarFilter from "../components/CarFilter";
 import api from "../utilities/apiClient";
+import cars from "../utilities/data_dummy";
 
-const CarListing = (props) => {
-  const carsData = props.cars;
+const CarListing = () => {
+  console.log("CarListing rendered");
+  const carsData = cars;
   const [selectedMake, setSelectedMake] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const [backendCarsData, setBackendCarsData] = useState([]);
@@ -20,7 +22,8 @@ const CarListing = (props) => {
       .then((response) => {
         setBackendCarsData(response.data);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Error fetching backend cars:", err);
         setError(true);
       })
       .finally(() => {
@@ -52,7 +55,7 @@ const CarListing = (props) => {
       />
       <div className="car-listings">
         {sortedCars.map((car) => (
-          <CarCard key={car.id} car={car} />
+          <CarCard key={car.id} car={car} isBackend={false} />
         ))}
       </div>
 
@@ -75,7 +78,7 @@ const CarListing = (props) => {
         {!loading && !error && (
           <div className="car-listings">
             {backendCarsData.map((car) => (
-              <CarCard key={car.id} car={car} />
+              <CarCard key={car.id} car={car} isBackend={true}/>
             ))}
           </div>
         )}

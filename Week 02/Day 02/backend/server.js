@@ -3,27 +3,21 @@ const cors = require("cors");
 
 const app = express();
 
+const sequelize = require("./database");
+const Car = require("./models/car");
+
 app.use(cors());
 app.use(express.json());
 
-// Cars dummy data
-const cars = [
-  {
-    id: 1,
-    name: "Honda Civic",
-    make: "Honda",
-    price: 5000000
-  },
-  {
-    id: 2,
-    name: "Toyota Corolla",
-    make: "Toyota",
-    price: 4500000
+app.get("/api/cars", async (req, res) => {
+  try {
+    const cars = await Car.findAll();
+    console.log("cars", cars)
+    res.json(cars);
+  } catch (error) {
+    console.error("Error fetching cars:", error);
+    res.status(500).json({ error: "Internal Server Error" });
   }
-];
-
-app.get("/api/cars", (req, res) => {
-  res.json(cars);
 });
 
 // Start server
