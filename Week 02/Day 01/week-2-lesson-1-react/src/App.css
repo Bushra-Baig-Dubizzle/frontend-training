@@ -120,10 +120,12 @@ body {
   background-color: white;
   border: 1px solid #333;
   border-radius: 5px;
+  color: red 
 }
 
 .favourite-btn.active {
   background-color: pink;
+  font-weight: bold;
 }
 
 #load-more {
