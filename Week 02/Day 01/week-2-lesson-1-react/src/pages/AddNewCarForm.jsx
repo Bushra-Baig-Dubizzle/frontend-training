@@ -1,9 +1,10 @@
 import { useState } from "react";
 import carValidationSchema from "../validations/validation";
 import { useFormik } from "formik";
+import api from "../utilities/apiClient";
 
-const AddNewCarForm = (props) => {
-  const handleSubmit = (values, { resetForm }) => {
+const AddNewCarForm = () => {
+  const handleSubmit = async (values, { resetForm }) => {
     const newCar = {
       name: values.name,
       make: values.make,
@@ -11,10 +12,13 @@ const AddNewCarForm = (props) => {
       price: Number(values.price),
     };
 
-    console.log("New Car:", newCar);
-    // props.setCars([...props.cars, newCar]);
-
+    try {
+    const response = await api.post("/cars", newCar);
+    alert("Car added successfully!");
     resetForm();
+  } catch (error) {
+    alert(`Error! ${error.response?.data?.error || ''}`);
+  }Í
   };
 
   const formik = useFormik({
