@@ -52,6 +52,7 @@ const EditCarForm = () => {
     },
     validationSchema: carValidationSchema,
     onSubmit: handleSubmit,
+    enableReinitialize: true
   });
 
   if (errorCar) {

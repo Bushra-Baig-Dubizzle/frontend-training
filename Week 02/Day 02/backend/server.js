@@ -47,6 +47,7 @@ app.post("/api/cars", async (req, res) => {
 });
 
 app.put("/api/cars/:id", async (req, res) => {
+  console.log("HEREEE[>>")
   try {
     const car = await Car.findByPk(req.params.id);
 
@@ -55,11 +56,12 @@ app.put("/api/cars/:id", async (req, res) => {
       name: req.body.name,
       make: req.body.make,
       price: req.body.price,
+      type: req.body.type,
     });
 
     res.json(car);
   } catch (error) {
-    res.status(500).json({ error: "Could not update car" });
+    res.status(500).json({ error: `Could not update car = ${error}` });
   }
 });
 

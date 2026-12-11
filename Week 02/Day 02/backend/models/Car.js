@@ -1,4 +1,3 @@
-
 const { DataTypes } = require("sequelize");
 const sequelize = require("../database");
 
@@ -14,6 +13,10 @@ const Car = sequelize.define("Car", {
   price: {
     type: DataTypes.INTEGER,
     allowNull: false,
+  },
+  type: {
+    type: DataTypes.STRING,
+    allowNull: true,
   },
 });
 

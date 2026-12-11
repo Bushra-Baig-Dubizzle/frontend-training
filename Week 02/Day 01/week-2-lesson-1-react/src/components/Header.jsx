@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
@@ -10,11 +11,13 @@ const Header = () => {
       <nav aria-label="Main navigation" className="nav-bar">
         <ul className="nav-list">
           <li>
-            <a href="#home">Home</a>
+            <Link to="/">Home</Link>
           </li>
+
           <li>
-            <a href="#cars">Available Cars</a>
+            <Link to="/cars/new">Add Car</Link>
           </li>
+
           <li>
             <a href="#dubizzle">Dubizzle Contact</a>
           </li>
