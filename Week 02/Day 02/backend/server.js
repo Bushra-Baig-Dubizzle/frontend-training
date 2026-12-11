@@ -20,6 +20,49 @@ app.get("/api/cars", async (req, res) => {
   }
 });
 
+app.get("/api/cars/:id", async (req, res) => {
+  try {
+    const car = await Car.findByPk(req.params.id);
+    if (!car) return res.status(404).json({ error: "Car not found" });
+    res.json(car);
+  } catch (error) {
+    console.error("Error fetching car:", error);
+    res.status(500).json({ error: "Could not fetch car" });
+  }
+});
+
+app.post("/api/cars", async (req, res) => {
+  try {
+    const car = await Car.create({
+      name: req.body.name,
+      make: req.body.make,
+      price: req.body.price,
+    });
+
+    res.status(200).json(car);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Could not add car" });
+  }
+});
+
+app.put("/api/cars/:id", async (req, res) => {
+  try {
+    const car = await Car.findByPk(req.params.id);
+
+    if (!car) return res.status(404).json({ error: "Car not found" });
+    await car.update({
+      name: req.body.name,
+      make: req.body.make,
+      price: req.body.price,
+    });
+
+    res.json(car);
+  } catch (error) {
+    res.status(500).json({ error: "Could not update car" });
+  }
+});
+
 // Start server
 app.listen(3000, () => {
   console.log("Server running on port 3000");
