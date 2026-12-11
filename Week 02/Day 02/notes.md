@@ -116,11 +116,20 @@ function Panel({ isActive }) {
 }
 ```
 
-* Uncontrolled = Component controls itself.
-* Controlled = Parent controls the component through props.
-<!-- =========================== -->
+- Uncontrolled = Component controls itself.
+- Controlled = Parent controls the component through props.
 
 <!-- =========================== -->
+
+Instead of using rails which may take me longer time to setup, my main goal is connecting muy FE to the BE of some endpoint. So i ma using node.js
+
+
+<!-- =========================== -->
+To run this, please do 
+
+```
+node server.js in backend folder
+```
 
 <!-- =========================== -->
 
