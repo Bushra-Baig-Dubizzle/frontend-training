@@ -43,14 +43,15 @@ body {
 }
 
 .nav-list li a:hover {
-  color: #484848;
+  color: #fffdfd;
   font-size: 20px;
   text-decoration: underline;
+  transform: scale(1.01) ease-in-out;
 }
 
 .nav-list li a {
   text-decoration: none;
-  color: #333333;
+  color: #c7c6c6;
   font-size: 16px;
 }
 

@@ -1,71 +1,80 @@
 import { useState } from "react";
+import carValidationSchema from "../validations/validation";
+import { useFormik } from "formik";
 
 const AddNewCarForm = (props) => {
-  const [name, setName] = useState("");
-  const [make, setMake] = useState("");
-  const [type, setType] = useState("");
-  const [price, setPrice] = useState("");
-
-  const addCar = (e) => {
-    e.preventDefault();
-
-    if (!name || !make || !type || !price) {
-      alert("Fill all fields");
-      return;
-    }
-
-    if (price <= 0) {
-      alert("Enter a valid price");
-      return;
-    }
-
+  const handleSubmit = (values, { resetForm }) => {
     const newCar = {
-      id: Time.zone.now(),
-      name: name,
-      make: make,
-      type: type,
-      price: Number(price),
-      image: "/images.jpeg",
-      alt: name,
+      name: values.name,
+      make: values.make,
+      type: values.type,
+      price: Number(values.price),
     };
 
-    props.setCars([...props.cars, newCar]);
+    console.log("New Car:", newCar);
+    // props.setCars([...props.cars, newCar]);
 
-    setName("");
-    setMake("");
-    setType("");
-    setPrice("");
+    resetForm();
   };
 
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      make: "",
+      type: "",
+      price: "",
+    },
+    validationSchema: carValidationSchema,
+
+    onSubmit: handleSubmit,
+  });
+
   return (
-    <form className="add-car-form" onSubmit={addCar}>
+    <form className="add-car-form" onSubmit={formik.handleSubmit}>
       <h2>Add New Car</h2>
 
       <input
+        name="name"
         placeholder="Car Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
       />
+      {formik.touched.name && formik.errors.name && <p>{formik.errors.name}</p>}
 
       <input
+        name="make"
         placeholder="Manufacturer"
-        value={make}
-        onChange={(e) => setMake(e.target.value)}
+        value={formik.values.make}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
       />
 
+      {formik.touched.make && formik.errors.make && <p>{formik.errors.make}</p>}
+
       <input
+        name="type"
         placeholder="Car Type"
-        value={type}
-        onChange={(e) => setType(e.target.value)}
+        value={formik.values.type}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
       />
+
+      {formik.touched.type && formik.errors.type && <p>{formik.errors.type}</p>}
 
       <input
         type="number"
+        name="price"
         placeholder="Price (PKR)"
-        value={price}
-        style={{ color  : "black" }}
-        onChange={(e) => setPrice(e.target.value)}
+        value={formik.values.price}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        style={{ color: "black" }}
       />
+
+      {formik.touched.price && formik.errors.price && (
+        <p>{formik.errors.price}</p>
+      )}
 
       <button type="submit">Add Car</button>
     </form>
