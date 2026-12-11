@@ -3,27 +3,66 @@ const cors = require("cors");
 
 const app = express();
 
+const sequelize = require("./database");
+const Car = require("./models/car");
+
 app.use(cors());
 app.use(express.json());
 
-// Cars dummy data
-const cars = [
-  {
-    id: 1,
-    name: "Honda Civic",
-    make: "Honda",
-    price: 5000000
-  },
-  {
-    id: 2,
-    name: "Toyota Corolla",
-    make: "Toyota",
-    price: 4500000
+app.get("/api/cars", async (req, res) => {
+  try {
+    const cars = await Car.findAll();
+    console.log("cars", cars)
+    res.json(cars);
+  } catch (error) {
+    console.error("Error fetching cars:", error);
+    res.status(500).json({ error: "Internal Server Error" });
   }
-];
+});
 
-app.get("/api/cars", (req, res) => {
-  res.json(cars);
+app.get("/api/cars/:id", async (req, res) => {
+  try {
+    const car = await Car.findByPk(req.params.id);
+    if (!car) return res.status(404).json({ error: "Car not found" });
+    res.json(car);
+  } catch (error) {
+    console.error("Error fetching car:", error);
+    res.status(500).json({ error: "Could not fetch car" });
+  }
+});
+
+app.post("/api/cars", async (req, res) => {
+  try {
+    const car = await Car.create({
+      name: req.body.name,
+      make: req.body.make,
+      price: req.body.price,
+    });
+
+    res.status(200).json(car);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Could not add car" });
+  }
+});
+
+app.put("/api/cars/:id", async (req, res) => {
+  console.log("HEREEE[>>")
+  try {
+    const car = await Car.findByPk(req.params.id);
+
+    if (!car) return res.status(404).json({ error: "Car not found" });
+    await car.update({
+      name: req.body.name,
+      make: req.body.make,
+      price: req.body.price,
+      type: req.body.type,
+    });
+
+    res.json(car);
+  } catch (error) {
+    res.status(500).json({ error: `Could not update car = ${error}` });
+  }
 });
 
 // Start server
