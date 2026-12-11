@@ -66,9 +66,7 @@ body {
 }
 
 .card {
-  border: 2px solid rgb(14, 14, 14) !important
-
-
+  border: 2px solid rgb(14, 14, 14) !important;
 }
 
 .card:hover {
@@ -120,7 +118,7 @@ body {
   background-color: white;
   border: 1px solid #333;
   border-radius: 5px;
-  color: red 
+  color: red;
 }
 
 .favourite-btn.active {
@@ -130,4 +128,41 @@ body {
 
 #load-more {
   height: 20px;
+}
+
+.car-details-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.back-arrow-button {
+  background: rgb(19, 19, 36);
+  border: none;
+  cursor: pointer;
+  padding: 11px 15px;
+  color: white;
+  border-radius: 19px;
+}
+
+.edit-button {
+  background: rgb(19, 19, 36);
+  border: none;
+  cursor: pointer;
+  padding: 11px 15px;
+  color: white;
+  border-radius: 19px;
+
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.edit-button:hover {
+  background: rgb(19, 19, 36, 0.8);
+  transform: scale(1.02);
+}
+
+.back-arrow-button:hover {
+  background: rgb(19, 19, 36, 0.8);
+  transform: scale(1.02);
 }
