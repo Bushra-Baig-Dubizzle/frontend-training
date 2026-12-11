@@ -38,29 +38,32 @@ const AddNewCarForm = (props) => {
   };
 
   return (
-    <form onSubmit={addCar}>
-      <h3>Add Car</h3>
+    <form className="add-car-form" onSubmit={addCar}>
+      <h2>Add New Car</h2>
 
       <input
-        placeholder="Name"
+        placeholder="Car Name"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+
       <input
-        placeholder="Make"
+        placeholder="Manufacturer"
         value={make}
         onChange={(e) => setMake(e.target.value)}
       />
 
       <input
-        placeholder="Type"
+        placeholder="Car Type"
         value={type}
         onChange={(e) => setType(e.target.value)}
       />
+
       <input
         type="number"
-        placeholder="Price"
+        placeholder="Price (PKR)"
         value={price}
+        style={{ color  : "black" }}
         onChange={(e) => setPrice(e.target.value)}
       />
 

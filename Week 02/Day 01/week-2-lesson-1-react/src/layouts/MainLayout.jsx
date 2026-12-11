@@ -7,7 +7,9 @@ const MainLayout = () => {
   return (
     <>
       <Header />
-      <Outlet />
+      <div style={{ backgroundColor: "white", padding: "20px" }}>
+        <Outlet />
+      </div>
       <Footer />
     </>
   );

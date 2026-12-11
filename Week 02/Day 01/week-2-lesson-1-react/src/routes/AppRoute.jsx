@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import CarListing from "../pages/CarListing";
-// import AddNewCarForm from "../pages/AddNewCarForm";
+import AddNewCarForm from "../pages/AddNewCarForm";
 import CarDetails from "../pages/CarDetails";
 // import EditCarForm from "../pages/EditCarForm";
 import App from "../App";
@@ -21,6 +21,7 @@ function AppRoutes() {
           <Route index element={<Navigate to="/cars" replace />} />
           <Route path="cars" element={<CarListing />} />
           <Route path="cars/:id" element={<CarDetails />} />
+           <Route path="/cars/new" element={<AddNewCarForm />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -166,3 +166,52 @@ body {
   background: rgb(19, 19, 36, 0.8);
   transform: scale(1.02);
 }
+
+/* ======> */
+
+.add-car-form {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.413);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.add-car-form h2 {
+  margin: 0 0 5px;
+  text-align: center;
+  color: #222;
+}
+
+.add-car-form input {
+  background: #dfe4ff1c;
+  padding: 12px;
+  border: 1px solid #ddd;
+  color: black;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.add-car-form input:focus {
+  outline: none;
+  border-color: #001543;
+}
+
+.add-car-form button {
+  padding: 12px;
+  background: rgb(19, 19, 36);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.add-car-form button:hover {
+  background: rgb(19, 19, 36, 0.8);
+   transform: scale(1.02) ease-in-out;
+}
