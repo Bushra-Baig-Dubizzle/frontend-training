@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../utilities/apiClient";
 import { useUser } from "../context/UserContext";
+import { useLanguage } from "../context/LanguageContext";
+import en from "../translations/en";
+import ar from "../translations/ar";
 
 const CarDetails = () => {
   const { id } = useParams();
@@ -9,7 +12,10 @@ const CarDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const navigate = useNavigate();
-  const user = useUser()
+  const user = useUser();
+  const { language, setLanguage } = useLanguage();
+  const translations = language === "EN" ? en : ar;
+
   useEffect(() => {
     api
       .get(`/cars/${id}`)
@@ -26,11 +32,11 @@ const CarDetails = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>{translations.loading}</div>;
   }
 
   if (error) {
-    return <div>Error fetching car details.</div>;
+    return <div>{translations.errorFetchingCarDetails}</div>;
   }
 
   return (
@@ -38,8 +44,8 @@ const CarDetails = () => {
       <div style={{ backgroundColor: "white", padding: "20px" }}>
         <div className="car-details-header">
           <div>
-            <button className="back-arrow-button" onClick={() => navigate('/')}>
-              <span>←</span> Go Back
+            <button className="back-arrow-button" onClick={() => navigate("/")}>
+              <span>←</span> {translations.goBack}
             </button>
           </div>
           <div>
@@ -63,7 +69,7 @@ const CarDetails = () => {
                   <path d="m15 5 4 4" />
                 </svg>
               </span>
-              Edit Car
+              {translations.editCar}
             </button>
           </div>
         </div>
@@ -85,12 +91,18 @@ const CarDetails = () => {
               marginBottom: "10px",
             }}
           >
-            Car Details for {user.name}
+            {translations.carDetailsFor} {user.name}
           </div>
 
-          <div>Car Name: {car.name}</div>
-          <div>Car Make: {car.make}</div>
-          <div>Car Price: {car.price}</div>
+          <div>
+            {translations.carName}: {car.name}
+          </div>
+          <div>
+            {translations.carMake}: {car.make}
+          </div>
+          <div>
+            {translations.carPrice}: {car.price}
+          </div>
         </div>
       </div>
     </>

@@ -26,11 +26,11 @@ const Header = () => {
             <input
               type="checkbox"
               checked={language === "AR"}
-              onChange={(e) =>
-                setLanguage(e.target.checked ? "AR" : "EN")
-              }
+              onChange={(e) => setLanguage(e.target.checked ? "AR" : "EN")}
             />
-            <span className="toggle-slider"></span>
+            <span className="toggle-slider">
+              <span className="toggle-circle"></span>
+            </span>
           </label>
 
           <span>AR</span>
