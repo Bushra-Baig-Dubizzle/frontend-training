@@ -1,0 +1,20 @@
+const en = {
+  carListings: "Car Listings",
+  home: "Home",
+  addCar: "Add Car",
+  dubizzleContact: "Dubizzle Contact",
+  english: "English",
+  arabic: "Arabic",
+  welcome: "Welcome",
+
+  loading: "Loading...",
+  errorFetchingCarDetails: "Error fetching car details.",
+  goBack: "Go Back",
+  editCar: "Edit Car",
+  carDetailsFor: "Car Details for",
+  carName: "Car Name",
+  carMake: "Car Make",
+  carPrice: "Car Price",
+};
+
+export default en;

@@ -1,34 +1,46 @@
-import React, { useEffect, useState } from "react";
+// import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import api from "../utilities/apiClient";
+// import api from "../utilities/apiClient";
+import { useUser } from "../context/UserContext";
+import { useLanguage } from "../context/LanguageContext";
+import en from "../translations/en";
+import ar from "../translations/ar";
+import { useFetchCarDetail } from "../hooks/useCar";
 
 const CarDetails = () => {
   const { id } = useParams();
-  const [car, setCar] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  // const [car, setCar] = useState(null);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(false);
+
+  const { car, loading, error } = useFetchCarDetail(id);
+
   const navigate = useNavigate();
-  useEffect(() => {
-    api
-      .get(`/cars/${id}`)
-      .then((response) => {
-        setCar(response.data);
-      })
-      .catch((err) => {
-        console.error("Error fetching backend car dteails:", err);
-        setError(true);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+  const user = useUser();
+  const { language, setLanguage } = useLanguage();
+  const translations = language === "EN" ? en : ar;
+
+  // useEffect(() => {
+  //   api
+  //     .get(`/cars/${id}`)
+  //     .then((response) => {
+  //       setCar(response.data);
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error fetching backend car dteails:", err);
+  //       setError(true);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>{translations.loading}</div>;
   }
 
   if (error) {
-    return <div>Error fetching car details.</div>;
+    return <div>{translations.errorFetchingCarDetails}</div>;
   }
 
   return (
@@ -36,8 +48,8 @@ const CarDetails = () => {
       <div style={{ backgroundColor: "white", padding: "20px" }}>
         <div className="car-details-header">
           <div>
-            <button className="back-arrow-button" onClick={() => navigate('/')}>
-              <span>←</span> Go Back
+            <button className="back-arrow-button" onClick={() => navigate("/")}>
+              <span>←</span> {translations.goBack}
             </button>
           </div>
           <div>
@@ -61,7 +73,7 @@ const CarDetails = () => {
                   <path d="m15 5 4 4" />
                 </svg>
               </span>
-              Edit Car
+              {translations.editCar}
             </button>
           </div>
         </div>
@@ -83,12 +95,18 @@ const CarDetails = () => {
               marginBottom: "10px",
             }}
           >
-            Car Details
+            {translations.carDetailsFor} {user.name}
           </div>
 
-          <div>Car Name: {car.name}</div>
-          <div>Car Make: {car.make}</div>
-          <div>Car Price: {car.price}</div>
+          <div>
+            {translations.carName}: {car.name}
+          </div>
+          <div>
+            {translations.carMake}: {car.make}
+          </div>
+          <div>
+            {translations.carPrice}: {car.price}
+          </div>
         </div>
       </div>
     </>

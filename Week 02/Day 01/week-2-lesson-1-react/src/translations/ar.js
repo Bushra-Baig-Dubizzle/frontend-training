@@ -1,0 +1,20 @@
+const ar = {
+  carListings: "قائمة السيارات",
+  home: "الرئيسية",
+  addCar: "إضافة سيارة",
+  dubizzleContact: "اتصل بدبيزل",
+  english: "الإنجليزية",
+  arabic: "العربية",
+  welcome: "مرحباً",
+
+  loading: "جارٍ التحميل...",
+  errorFetchingCarDetails: "حدث خطأ أثناء جلب تفاصيل السيارة.",
+  goBack: "العودة",
+  editCar: "تعديل السيارة",
+  carDetailsFor: "تفاصيل السيارة لـ",
+  carName: "اسم السيارة",
+  carMake: "الشركة المصنعة",
+  carPrice: "سعر السيارة",
+};
+
+export default ar;

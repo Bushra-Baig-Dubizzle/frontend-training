@@ -20,7 +20,7 @@ body {
 .header {
   padding: 8px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   background-color: #dedede;
 }
@@ -217,3 +217,48 @@ body {
   background: rgb(19, 19, 36, 0.8);
   transform: scale(1.02) ease-in-out;
 }
+
+/* ========> */
+
+.language-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.toggle-switch {
+  width: 45px;
+  height: 22px;
+  display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  display: block;
+  width: 50px;
+  height: 18px;
+  background-color: lightgray;
+  border-radius: 20px;
+}
+.toggle-circle {
+  display: block;
+  width: 13px;
+  height: 13px;
+  background-color: white;
+  border-radius: 50%;
+  position: relative;
+  top: 2px;
+  left: 4px;
+}
+
+.toggle-switch input:checked + .toggle-slider{
+  background-color: #001543;
+}
+.toggle-switch input:checked + .toggle-slider .toggle-circle {
+  left: 30px;
+}
+
