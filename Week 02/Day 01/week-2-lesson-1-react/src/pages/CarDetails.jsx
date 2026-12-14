@@ -1,35 +1,39 @@
-import React, { useEffect, useState } from "react";
+// import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import api from "../utilities/apiClient";
+// import api from "../utilities/apiClient";
 import { useUser } from "../context/UserContext";
 import { useLanguage } from "../context/LanguageContext";
 import en from "../translations/en";
 import ar from "../translations/ar";
+import { useFetchCarDetail } from "../hooks/useCar";
 
 const CarDetails = () => {
   const { id } = useParams();
-  const [car, setCar] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  // const [car, setCar] = useState(null);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(false);
+
+  const { car, loading, error } = useFetchCarDetail(id);
+
   const navigate = useNavigate();
   const user = useUser();
   const { language, setLanguage } = useLanguage();
   const translations = language === "EN" ? en : ar;
 
-  useEffect(() => {
-    api
-      .get(`/cars/${id}`)
-      .then((response) => {
-        setCar(response.data);
-      })
-      .catch((err) => {
-        console.error("Error fetching backend car dteails:", err);
-        setError(true);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+  // useEffect(() => {
+  //   api
+  //     .get(`/cars/${id}`)
+  //     .then((response) => {
+  //       setCar(response.data);
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error fetching backend car dteails:", err);
+  //       setError(true);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // }, []);
 
   if (loading) {
     return <div>{translations.loading}</div>;
