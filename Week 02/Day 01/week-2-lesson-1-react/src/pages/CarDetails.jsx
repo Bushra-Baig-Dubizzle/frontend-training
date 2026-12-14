@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../utilities/apiClient";
+import { useUser } from "../context/UserContext";
 
 const CarDetails = () => {
   const { id } = useParams();
@@ -8,6 +9,7 @@ const CarDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const navigate = useNavigate();
+  const user = useUser()
   useEffect(() => {
     api
       .get(`/cars/${id}`)
@@ -83,7 +85,7 @@ const CarDetails = () => {
               marginBottom: "10px",
             }}
           >
-            Car Details
+            Car Details for {user.name}
           </div>
 
           <div>Car Name: {car.name}</div>

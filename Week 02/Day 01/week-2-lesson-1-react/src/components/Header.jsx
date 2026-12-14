@@ -1,11 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useUser } from "../context/UserContext";
 
 const Header = () => {
+  const user = useUser();
   return (
     <>
       <header className="header">
-        <p>Car Listings</p>
+        <p>
+          Car Listings, <span>{user.name}</span>
+        </p>
       </header>
 
       <nav aria-label="Main navigation" className="nav-bar">

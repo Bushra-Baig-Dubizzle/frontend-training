@@ -1,15 +1,15 @@
 import "./App.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import { Outlet } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
+import { UserProvider } from "./context/UserContext";
 
 function App() {
-    console.log("App rendered");
+  console.log("App rendered");
 
   return (
     <>
-      <MainLayout/>
+      <UserProvider>
+        <MainLayout />
+      </UserProvider>
     </>
   );
 }
