@@ -2,9 +2,10 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../utilities/apiClient";
 
 // Thunk: calls the API. It dispatches pending, then fulfilled or rejected.
-export const fetchCars = createAsyncThunk("cars/fetchCars", async () => {
-  const response = await api.get("/cars");
-  return response.data; // this becomes action.payload in "fulfilled"
+
+export const fetchCars = createAsyncThunk("cars/fetchCars", async (params) => {
+  const response = await api.get("/cars", { params });
+  return response.data; // { cars, total } becomes action.payload in "fulfilled"
 });
 
 const carsSlice = createSlice({
@@ -12,6 +13,7 @@ const carsSlice = createSlice({
 
   initialState: {
     list: [],
+    total: 0,
     loading: true,
     error: false,
     selectedMake: "",
@@ -41,7 +43,8 @@ const carsSlice = createSlice({
       })
       .addCase(fetchCars.fulfilled, (state, action) => {
         state.loading = false;
-        state.list = action.payload;
+        state.list = action.payload.cars;
+        state.total = action.payload.total;
       })
       .addCase(fetchCars.rejected, (state) => {
         state.loading = false;

@@ -11,9 +11,23 @@ app.use(express.json());
 
 app.get("/api/cars", async (req, res) => {
   try {
-    const cars = await Car.findAll();
-    console.log("cars", cars)
-    res.json(cars);
+     console.log("cars", cars)
+    const page = Number(req.query.page) || 1;
+    const perPage = Number(req.query.per_page) || 10;
+    const { sort, make } = req.query;
+
+    let order = [["id", "ASC"]];
+    if (sort === "low") order = [["price", "ASC"]];
+    if (sort === "high") order = [["price", "DESC"]];
+
+    const { rows, count } = await Car.findAndCountAll({
+      where: make ? { make } : {},
+      order,
+      limit: perPage,
+      offset: (page - 1) * perPage,
+    });
+
+    res.json({ cars: rows, total: count });
   } catch (error) {
     console.error("Error fetching cars:", error);
     res.status(500).json({ error: "Internal Server Error" });
@@ -47,7 +61,7 @@ app.post("/api/cars", async (req, res) => {
 });
 
 app.put("/api/cars/:id", async (req, res) => {
-  console.log("HEREEE[>>")
+  console.log("HEREEE[>>");
   try {
     const car = await Car.findByPk(req.params.id);
 
