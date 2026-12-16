@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { Button, Table } from "antd";
 import CarCard from "../components/CarCard";
 import CarFilter from "../components/CarFilter";
 import cars from "../utilities/data_dummy";
@@ -13,7 +15,6 @@ import {
 
 const CARS_PER_PAGE = 3;
 
-// Filter by make, then sort by price
 const filterAndSort = (carsList, selectedMake, sortOrder) => {
   const filteredCars = selectedMake
     ? carsList.filter((car) => car.make === selectedMake)
@@ -31,23 +32,60 @@ const filterAndSort = (carsList, selectedMake, sortOrder) => {
 const CarListing = () => {
   console.log("CarListing rendered");
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   // Read everything from the Redux store
-  const { list, loading, error, selectedMake, sortOrder, page } =
+  const { list, total, loading, error, selectedMake, sortOrder, page } =
     useSelector(selectCars);
 
-  // Fetch cars when component loads
   useEffect(() => {
-    dispatch(fetchCars());
-  }, [dispatch]);
+    dispatch(
+      fetchCars({
+        page: page,
+        per_page: CARS_PER_PAGE,
+        sort: sortOrder,
+        make: selectedMake,
+      }),
+    );
+  }, [dispatch, page, sortOrder, selectedMake]);
 
   const staticCars = filterAndSort(cars, selectedMake, sortOrder);
-  const backendCars = filterAndSort(list, selectedMake, sortOrder);
 
-  // Pagination: only show the cars of the current page
-  const totalPages = Math.ceil(backendCars.length / CARS_PER_PAGE);
-  const start = (page - 1) * CARS_PER_PAGE;
-  const carsOnPage = backendCars.slice(start, start + CARS_PER_PAGE);
+  let priceSort = null;
+  if (sortOrder === "low") priceSort = "ascend";
+  if (sortOrder === "high") priceSort = "descend";
+
+  const columns = [
+    { title: "Name", dataIndex: "name" },
+    { title: "Make", dataIndex: "make" },
+    { title: "Type", dataIndex: "type", render: (type) => type || "N/A" },
+    {
+      title: "Price (PKR)",
+      dataIndex: "price",
+      sorter: true,
+      sortOrder: priceSort,
+      render: (price) => price.toLocaleString(),
+    },
+    {
+      title: "Action",
+      key: "action",
+      render: (_, car) => (
+        <Button onClick={() => navigate(`/cars/${car.id}`)}>View Car</Button>
+      ),
+    },
+  ];
+
+  const handleTableChange = (pagination, filters, sorter, extra) => {
+    if (extra.action === "paginate") {
+      dispatch(setPage(pagination.current));
+      return;
+    }
+
+    let newSort = "";
+    if (sorter.order === "ascend") newSort = "low";
+    if (sorter.order === "descend") newSort = "high";
+    dispatch(setSortOrder(newSort)); // this also goes back to page 1
+  };
 
   return (
     <>
@@ -71,47 +109,21 @@ const CarListing = () => {
       <div style={{ marginTop: "50px" }}>
         <h2 style={{ color: "black" }}>Cars From BE</h2>
 
-        {/* State 01 ALoding */}
-        {loading && <p>LoÍading cars from backend...</p>}
-
-        {/* State 02 Error */}
-        {error && <p>Could not fetch cars from backend.</p>}
-
-        {/* State 3 Empty */}
-        {!loading && !error && backendCars.length === 0 && (
-          <p>No cars found in backend.</p>
-        )}
-
-        {/* State 4 Success */}
-        {!loading && !error && (
-          <div className="car-listings">
-            {carsOnPage.map((car) => (
-              <CarCard key={car.id} car={car} isBackend={true} />
-            ))}
-          </div>
-        )}
-
-        {/* Pagination */}
-        {!loading && !error && totalPages > 1 && (
-          <div style={{ color: "black", marginTop: "20px" }}>
-            <button
-              type="button"
-              disabled={page === 1}
-              onClick={() => dispatch(setPage(page - 1))}
-            >
-              Previous
-            </button>
-            <span style={{ margin: "0 10px" }}>
-              Page {page} of {totalPages}
-            </span>
-            <button
-              type="button"
-              disabled={page === totalPages}
-              onClick={() => dispatch(setPage(page + 1))}
-            >
-              Next
-            </button>
-          </div>
+        {error ? (
+          <p>Could not fetch cars from backend.</p>
+        ) : (
+          <Table
+            rowKey="id"
+            columns={columns}
+            dataSource={list}
+            loading={loading}
+            onChange={handleTableChange}
+            pagination={{
+              current: page,
+              pageSize: CARS_PER_PAGE,
+              total: total,
+            }}
+          />
         )}
       </div>
     </>
