@@ -6,6 +6,7 @@ const ar = {
   english: "الإنجليزية",
   arabic: "العربية",
   welcome: "مرحباً",
+  logout: "تسجيل الخروج",
 
   loading: "جارٍ التحميل...",
   errorFetchingCarDetails: "حدث خطأ أثناء جلب تفاصيل السيارة.",
