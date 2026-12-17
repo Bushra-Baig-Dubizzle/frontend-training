@@ -6,12 +6,18 @@ const app = express();
 const sequelize = require("./database");
 const Car = require("./models/car");
 
+const { login, refresh, checkUser } = require("./auth");
+
 app.use(cors());
 app.use(express.json());
 
+// auth
+app.post("/api/login", login);
+app.post("/api/refresh", refresh);
+
+//. Rest of them all
 app.get("/api/cars", async (req, res) => {
   try {
-     console.log("cars", cars)
     const page = Number(req.query.page) || 1;
     const perPage = Number(req.query.per_page) || 10;
     const { sort, make } = req.query;
@@ -34,7 +40,8 @@ app.get("/api/cars", async (req, res) => {
   }
 });
 
-app.get("/api/cars/:id", async (req, res) => {
+//Adding middlewarew
+app.get("/api/cars/:id", checkUser, async (req, res) => {
   try {
     const car = await Car.findByPk(req.params.id);
     if (!car) return res.status(404).json({ error: "Car not found" });
@@ -45,7 +52,7 @@ app.get("/api/cars/:id", async (req, res) => {
   }
 });
 
-app.post("/api/cars", async (req, res) => {
+app.post("/api/cars", checkUser, async (req, res) => {
   try {
     const car = await Car.create({
       name: req.body.name,
@@ -60,7 +67,7 @@ app.post("/api/cars", async (req, res) => {
   }
 });
 
-app.put("/api/cars/:id", async (req, res) => {
+app.put("/api/cars/:id", checkUser, async (req, res) => {
   console.log("HEREEE[>>");
   try {
     const car = await Car.findByPk(req.params.id);
@@ -75,7 +82,8 @@ app.put("/api/cars/:id", async (req, res) => {
 
     res.json(car);
   } catch (error) {
-    res.status(500).json({ error: `Could not update car = ${error}` });
+    console.error(error);
+    res.status(500).json({ error: "Could not update car" });
   }
 });
 

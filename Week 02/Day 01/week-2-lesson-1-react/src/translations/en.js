@@ -6,6 +6,7 @@ const en = {
   english: "English",
   arabic: "Arabic",
   welcome: "Welcome",
+  logout: "Logout",
 
   loading: "Loading...",
   errorFetchingCarDetails: "Error fetching car details.",

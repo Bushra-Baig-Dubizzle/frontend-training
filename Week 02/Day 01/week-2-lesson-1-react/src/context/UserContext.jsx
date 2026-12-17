@@ -1,14 +1,13 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
+import { getSession } from "../utilities/session";
 
 const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
-  const user = {
-    name: "Bushra", //Dummy data here for noww
-  };
+  const [user, setUser] = useState(getSession()?.user || null);
 
   return (
-    <UserContext.Provider value={user}>
+    <UserContext.Provider value={{ user, setUser }}>
       {children}
     </UserContext.Provider>
   );

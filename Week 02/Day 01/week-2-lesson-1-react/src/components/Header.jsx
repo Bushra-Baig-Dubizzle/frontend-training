@@ -1,22 +1,32 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useUser } from "../context/UserContext";
 import { useLanguage } from "../context/LanguageContext";
+import { clearSession } from "../utilities/session";
 
 import en from "../translations/en";
 import ar from "../translations/ar";
 
 const Header = () => {
-  const user = useUser();
+  const { user, setUser } = useUser();
+  const navigate = useNavigate();
+  const canManageCars = user?.permissions.includes("manage_cars");
   const { language, setLanguage } = useLanguage();
 
   const translations = language === "EN" ? en : ar;
+
+  const handleLogout = () => {
+    clearSession();
+    setUser(null);
+    navigate("/login");
+  };
 
   return (
     <>
       <header className="header">
         <p>
-          {translations.carListings}, <span>{user.name}</span>
+          {translations.carListings}
+          {user && <span>, {user.name}</span>}
         </p>
 
         <div className="language-toggle">
@@ -34,6 +44,12 @@ const Header = () => {
           </label>
 
           <span>AR</span>
+
+          {user && (
+            <button type="button" onClick={handleLogout}>
+              {translations.logout}
+            </button>
+          )}
         </div>
       </header>
 
@@ -43,9 +59,11 @@ const Header = () => {
             <Link to="/">{translations.home}</Link>
           </li>
 
-          <li>
-            <Link to="/cars/new">{translations.addCar}</Link>
-          </li>
+          {canManageCars && (
+            <li>
+              <Link to="/cars/new">{translations.addCar}</Link>
+            </li>
+          )}
 
           <li>
             <a href="#dubizzle">{translations.dubizzleContact}</a>
