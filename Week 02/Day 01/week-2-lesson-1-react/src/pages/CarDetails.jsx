@@ -16,7 +16,8 @@ const CarDetails = () => {
   const { car, loading, error } = useFetchCarDetail(id);
 
   const navigate = useNavigate();
-  const user = useUser();
+  const { user } = useUser();
+  const canManageCars = user.permissions.includes("manage_cars");
   const { language, setLanguage } = useLanguage();
   const translations = language === "EN" ? en : ar;
 
@@ -53,28 +54,30 @@ const CarDetails = () => {
             </button>
           </div>
           <div>
-            <button
-              className="edit-button"
-              onClick={() => navigate(`/cars/${car.id}/edit`)}
-            >
-              <span>
-                <svg
-                  xmlns="http://w3.org"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                  <path d="m15 5 4 4" />
-                </svg>
-              </span>
-              {translations.editCar}
-            </button>
+            {canManageCars && (
+              <button
+                className="edit-button"
+                onClick={() => navigate(`/cars/${car.id}/edit`)}
+              >
+                <span>
+                  <svg
+                    xmlns="http://w3.org"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                    <path d="m15 5 4 4" />
+                  </svg>
+                </span>
+                {translations.editCar}
+              </button>
+            )}
           </div>
         </div>
 
