@@ -2,6 +2,7 @@ const en = {
   carListings: "Car Listings",
   home: "Home",
   addCar: "Add Car",
+  allCars: "All Cars",
   dubizzleContact: "Dubizzle Contact",
   english: "English",
   arabic: "Arabic",

@@ -60,9 +60,14 @@ const Header = () => {
           </li>
 
           {canManageCars && (
-            <li>
-              <Link to="/cars/new">{translations.addCar}</Link>
-            </li>
+            <>
+              <li>
+                <Link to="/cars/new">{translations.addCar}</Link>
+              </li>
+              <li>
+                <Link to="/cars/unpaginated">{translations.allCars}</Link>
+              </li>
+            </>
           )}
 
           <li>
