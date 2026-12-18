@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import en from "../translations/en";
 import ar from "../translations/ar";
 import { Table } from "antd";
+import CarRow from "../components/CarRow";
 
 const CarsUnpaginated = () => {
   const { cars, loading, error } = useFetchUnpaginatedCars();
@@ -40,7 +41,9 @@ const CarsUnpaginated = () => {
 
   return (
     <>
-      <h2 style={{ marginTop: "10px" , color: "black"}}>All Cars Ant-D: {cars.length}</h2>
+      <h2 style={{ marginTop: "10px", color: "black" }}>
+        All Cars Ant-D: {cars.length}
+      </h2>
 
       <Table
         columns={columns}
@@ -51,7 +54,13 @@ const CarsUnpaginated = () => {
         // virtual
       />
 
-      <h2 style={{ marginTop: "20px" , color: "black"}}>All Cars: {cars.length}</h2>
+      <h2 style={{ marginTop: "20px", color: "black" }}>
+        All Cars with Memo: {cars.length}
+      </h2>
+
+      {cars.map((car) => (
+        <CarRow key={car.id} car={car} />
+      ))}
 
       {/* {cars.map((car) => (
         <div key={car.id}>

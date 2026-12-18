@@ -19,3 +19,9 @@ Performance comparison
 ![alt text](image-1.png)
 and
 ![alt text](image-2.png)
+
+
+<!-- =========================== -->
+With React Memo and just the divs
+
+![alt text](image-3.png)
