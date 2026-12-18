@@ -40,7 +40,7 @@ const CarsUnpaginated = () => {
 
   return (
     <>
-      <h1>All Cars: {cars.length}</h1>
+      <h2 style={{ marginTop: "10px" , color: "black"}}>All Cars Ant-D: {cars.length}</h2>
 
       <Table
         columns={columns}
@@ -50,6 +50,8 @@ const CarsUnpaginated = () => {
         scroll={{ y: 500 }}
         // virtual
       />
+
+      <h2 style={{ marginTop: "20px" , color: "black"}}>All Cars: {cars.length}</h2>
 
       {/* {cars.map((car) => (
         <div key={car.id}>
