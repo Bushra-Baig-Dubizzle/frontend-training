@@ -40,6 +40,22 @@ app.get("/api/cars", async (req, res) => {
   }
 });
 
+
+// ===>
+
+  app.get("/api/cars/unpaginated", async (req, res) => {
+  try {
+    const { rows, count } = await Car.findAndCountAll();
+    res.json({ cars: rows, total: count });
+  } catch (error) {
+    console.error("Error fetching cars:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
+  // ====
+
+
 //Adding middlewarew
 app.get("/api/cars/:id", checkUser, async (req, res) => {
   try {

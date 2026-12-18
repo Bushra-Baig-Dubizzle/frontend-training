@@ -24,4 +24,27 @@ const useFetchCarDetail = (id) => {
   return { car, loading, error };
 };
 
-export { useFetchCarDetail };
+const useFetchUnpaginatedCars = () => {
+  const [cars, setCars] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    api
+      .get(`/cars/unpaginated`)
+      .then((response) => {
+        setCars(response.data.cars);
+      })
+      .catch((err) => {
+        console.error(err);
+        setError(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  return { cars, loading, error };
+};
+
+export { useFetchCarDetail, useFetchUnpaginatedCars };

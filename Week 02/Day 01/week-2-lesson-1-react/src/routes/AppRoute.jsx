@@ -6,6 +6,7 @@ import EditCarForm from "../pages/EditCarForm";
 import Login from "../pages/Login";
 import ProtectedRoute from "./ProtectedRoute";
 import App from "../App";
+import CarsUnpaginated from "../pages/CarsUnpaginated";
 
 function AppRoutes() {
   console.log("AppRoutes rendered");
@@ -21,6 +22,7 @@ function AppRoutes() {
             <Route path="cars/:id" element={<CarDetails />} />
             <Route path="/cars/new" element={<AddNewCarForm />} />
             <Route path="/cars/:id/edit" element={<EditCarForm />} />
+            <Route path="/cars/unpaginated" element={<CarsUnpaginated />} />
           </Route>
         </Route>
       </Routes>
