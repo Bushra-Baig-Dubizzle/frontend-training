@@ -2,6 +2,7 @@ const ar = {
   carListings: "قائمة السيارات",
   home: "الرئيسية",
   addCar: "إضافة سيارة",
+  allCars: "All Cars",
   dubizzleContact: "اتصل بدبيزل",
   english: "الإنجليزية",
   arabic: "العربية",
