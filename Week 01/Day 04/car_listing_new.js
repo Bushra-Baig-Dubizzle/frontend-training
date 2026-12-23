@@ -1,44 +1,56 @@
 
-let moreCars = [
-  { name: "Honda City", type: "Petrol", image: "Civic-rs-red-front.webp" },
-  { name: "Toyota Corolla", type: "Petrol", image: "images.jpeg" },
-  { name: "Nora Mini", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
-  { name: "Toyota Prius", type: "Hybrid", image: "images.jpeg" },
-  { name: "Honda BRV", type: "Petrol", image: "images.jpeg" },
-  { name: "Honda Civic", type: "Petrol", image: "Civic-rs-red-front.webp" },
-  { name: "Nora Micro", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
-  { name: "Toyota Aqua", type: "Hybrid", image: "images.jpeg" },
-  { name: "Suzuki Alto", type: "Petrol", image: "images.jpeg" },
-  { name: "Suzuki Cultus", type: "Petrol", image: "images.jpeg" },
-  { name: "Toyota Yaris", type: "Petrol", image: "images.jpeg" },
-  { name: "Honda Vezel", type: "Hybrid", image: "images.jpeg" },
-  { name: "Kia Sportage", type: "Petrol", image: "images.jpeg" },
-  { name: "Hyundai Tucson", type: "Petrol", image: "images.jpeg" },
-  { name: "MG ZS EV", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
-  { name: "Toyota Camry", type: "Hybrid", image: "images.jpeg" },
-  { name: "Suzuki Swift", type: "Petrol", image: "images.jpeg" },
-  { name: "BYD Atto 3", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
-  { name: "Honda Accord", type: "Hybrid", image: "images.jpeg" },
-  { name: "Toyota Fortuner", type: "Petrol", image: "images.jpeg" }
-];
+// Old assignment of Day 4:
+// let moreCars = [
+//   { name: "Honda City", type: "Petrol", image: "Civic-rs-red-front.webp" },
+//   { name: "Toyota Corolla", type: "Petrol", image: "images.jpeg" },
+//   { name: "Nora Mini", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
+//   { name: "Toyota Prius", type: "Hybrid", image: "images.jpeg" },
+//   { name: "Honda BRV", type: "Petrol", image: "images.jpeg" },
+//   { name: "Honda Civic", type: "Petrol", image: "Civic-rs-red-front.webp" },
+//   { name: "Nora Micro", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
+//   { name: "Toyota Aqua", type: "Hybrid", image: "images.jpeg" },
+//   { name: "Suzuki Alto", type: "Petrol", image: "images.jpeg" },
+//   { name: "Suzuki Cultus", type: "Petrol", image: "images.jpeg" },
+//   { name: "Toyota Yaris", type: "Petrol", image: "images.jpeg" },
+//   { name: "Honda Vezel", type: "Hybrid", image: "images.jpeg" },
+//   { name: "Kia Sportage", type: "Petrol", image: "images.jpeg" },
+//   { name: "Hyundai Tucson", type: "Petrol", image: "images.jpeg" },
+//   { name: "MG ZS EV", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
+//   { name: "Toyota Camry", type: "Hybrid", image: "images.jpeg" },
+//   { name: "Suzuki Swift", type: "Petrol", image: "images.jpeg" },
+//   { name: "BYD Atto 3", type: "Electric", image: "NORA-Micro-Electric-Car.webp" },
+//   { name: "Honda Accord", type: "Hybrid", image: "images.jpeg" },
+//   { name: "Toyota Fortuner", type: "Petrol", image: "images.jpeg" }
+// ];
+
+// Day 5: filled from cars.json
+let moreCars = [];
 
 const carListings = document.querySelector(".car-listings");
 const filterForm = document.querySelector("#filterForm");
 const nameInput = document.querySelector("#name");
 const typeInput = document.querySelector("#type");
 const loadMore = document.querySelector("#load-more");
+const resultsMessage = document.querySelector("#resultsMessage");
 
 const filterCars = () => {
-  let name = nameInput.value;
+  // Old assignment of Day 4:
+  // let name = nameInput.value;
+  let name = nameInput.value.toLowerCase();
   let type = typeInput.value;
 
   let cards = document.querySelectorAll(".card");
 
   cards.forEach((card) => {
-    let carName = card.querySelector("h3").textContent;
-    let carType = card.querySelector("p").textContent;
+    // Old assignment of Day 4:
+    // let carName = card.querySelector("h3").textContent;
+    // let carType = card.querySelector("p").textContent;
+    let carName = card.querySelector("h3").textContent.toLowerCase();
+    let carType = card.querySelector("p").textContent.toLowerCase();
 
-    if (carName == name && carType == type) {
+    // Old assignment of Day 4:
+    // if (carName == name && carType == type) {
+    if (carName.includes(name) && carType.includes(type)) {
       card.style.display = "";
     } else {
       card.style.display = "none";
@@ -121,7 +133,9 @@ const loadMoreCars = () => {
     carListings.appendChild(card);
   });
 
-  nextCar = nextCar + 5;
+  // Old assignment of Day 4:
+  // nextCar = nextCar + 5;
+  nextCar = nextCar + cars.length;
   carsLoaded = carsLoaded + cars.length;
 
   filterCars();
@@ -140,6 +154,26 @@ const observer = new IntersectionObserver((entries) => {
   rootMargin: "200px"
 });
 
-observer.observe(loadMore);
+// Old assignment of Day 4:
+// observer.observe(loadMore);
+
+// Day 5: fetch cars witha loading and error states
+const fetchCars = async () => {
+  resultsMessage.textContent = "Loading cars...";
+
+  try {
+    const response = await fetch("cars.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    moreCars = await response.json();
+    resultsMessage.textContent = "";
+    observer.observe(loadMore); 
+  } catch (error) {
+    console.error(error);
+    resultsMessage.textContent = "Could not load more cars.";
+  }
+};
+
+fetchCars();
 
 loadFavourites();

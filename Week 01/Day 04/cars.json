@@ -1,0 +1,22 @@
+[
+  {"name": "Honda City", "type": "Petrol", "image": "Civic-rs-red-front.webp"},
+  {"name": "Toyota Corolla", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "Nora Mini", "type": "Electric", "image": "NORA-Micro-Electric-Car.webp"},
+  {"name": "Toyota Prius", "type": "Hybrid", "image": "images.jpeg"},
+  {"name": "Honda BRV", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "Honda Civic", "type": "Petrol", "image": "Civic-rs-red-front.webp"},
+  {"name": "Nora Micro", "type": "Electric", "image": "NORA-Micro-Electric-Car.webp"},
+  {"name": "Toyota Aqua", "type": "Hybrid", "image": "images.jpeg"},
+  {"name": "Suzuki Alto", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "Suzuki Cultus", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "Toyota Yaris", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "Honda Vezel", "type": "Hybrid", "image": "images.jpeg"},
+  {"name": "Kia Sportage", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "Hyundai Tucson", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "MG ZS EV", "type": "Electric", "image": "NORA-Micro-Electric-Car.webp"},
+  {"name": "Toyota Camry", "type": "Hybrid", "image": "images.jpeg"},
+  {"name": "Suzuki Swift", "type": "Petrol", "image": "images.jpeg"},
+  {"name": "BYD Atto 3", "type": "Electric", "image": "NORA-Micro-Electric-Car.webp"},
+  {"name": "Honda Accord", "type": "Hybrid", "image": "images.jpeg"},
+  {"name": "Toyota Fortuner", "type": "Petrol", "image": "images.jpeg"}
+]

@@ -1,0 +1,26 @@
+<!doctype html>
+<title>Freeze and fix</title>
+
+<button onclick="freeze()">Freeze</button>
+<button onclick="fixed()">Fixed</button>
+<input type="checkbox" /> Tick me while it runs
+
+<script>
+  // Keeps the page busy for some milliseconds
+  function work(ms) {
+    const end = Date.now() + ms;
+    while (Date.now() < end) {}
+  }
+
+  // One 3-second loop: the page freezes
+  function freeze() {
+    work(3000);
+  }
+
+  // The same 3 seconds in 60 small chunks: the page does not freeze
+  function fixed() {
+    for (let i = 0; i < 60; i++) {
+      setTimeout(() => work(50), 0);
+    }
+  }
+</script>
