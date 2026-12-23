@@ -16,6 +16,7 @@ const ar = {
   carDetailsFor: "تفاصيل السيارة لـ",
   carName: "اسم السيارة",
   carMake: "الشركة المصنعة",
+  carType: "نوع السيارة",
   carPrice: "سعر السيارة",
 };
 

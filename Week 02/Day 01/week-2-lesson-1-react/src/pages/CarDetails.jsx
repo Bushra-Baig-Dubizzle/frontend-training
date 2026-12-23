@@ -108,6 +108,9 @@ const CarDetails = () => {
             {translations.carMake}: {car.make}
           </div>
           <div>
+            {translations.carType}: {car.type || "N/A"}
+          </div>
+          <div>
             {translations.carPrice}: {car.price}
           </div>
         </div>
