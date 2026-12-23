@@ -29,7 +29,7 @@ const Header = () => {
           {user && <span>, {user.name}</span>}
         </p>
 
-        <div className="language-toggle">
+        <div className="language-toggle" dir="ltr">
           <span>EN</span>
 
           <label className="toggle-switch">

@@ -16,6 +16,7 @@ const en = {
   carDetailsFor: "Car Details for",
   carName: "Car Name",
   carMake: "Car Make",
+  carType: "Car Type",
   carPrice: "Car Price",
 };
 
