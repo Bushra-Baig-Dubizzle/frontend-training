@@ -1,0 +1,22 @@
+[
+  {"id": 1, "name": "Honda City", "make": "Honda", "type": "Petrol", "price": 4700000, "image": "Civic-rs-red-front.webp"},
+  {"id": 2, "name": "Toyota Corolla", "make": "Toyota", "type": "Petrol", "price": 7200000, "image": "images.jpeg"},
+  {"id": 3, "name": "Nora Mini", "make": "Nora", "type": "Electric", "price": 2500000, "image": "NORA-Micro-Electric-Car.webp"},
+  {"id": 4, "name": "Toyota Prius", "make": "Toyota", "type": "Hybrid", "price": 9500000, "image": "images.jpeg"},
+  {"id": 5, "name": "Honda BRV", "make": "Honda", "type": "Petrol", "price": 6300000, "image": "images.jpeg"},
+  {"id": 6, "name": "Honda Civic", "make": "Honda", "type": "Petrol", "price": 8500000, "image": "Civic-rs-red-front.webp"},
+  {"id": 7, "name": "Nora Micro", "make": "Nora", "type": "Electric", "price": 2200000, "image": "NORA-Micro-Electric-Car.webp"},
+  {"id": 8, "name": "Toyota Aqua", "make": "Toyota", "type": "Hybrid", "price": 4100000, "image": "images.jpeg"},
+  {"id": 9, "name": "Suzuki Alto", "make": "Suzuki", "type": "Petrol", "price": 2900000, "image": "images.jpeg"},
+  {"id": 10, "name": "Suzuki Cultus", "make": "Suzuki", "type": "Petrol", "price": 3800000, "image": "images.jpeg"},
+  {"id": 11, "name": "Toyota Yaris", "make": "Toyota", "type": "Petrol", "price": 4600000, "image": "images.jpeg"},
+  {"id": 12, "name": "Honda Vezel", "make": "Honda", "type": "Hybrid", "price": 5900000, "image": "images.jpeg"},
+  {"id": 13, "name": "Kia Sportage", "make": "Kia", "type": "Petrol", "price": 8900000, "image": "images.jpeg"},
+  {"id": 14, "name": "Hyundai Tucson", "make": "Hyundai", "type": "Petrol", "price": 7900000, "image": "images.jpeg"},
+  {"id": 15, "name": "MG ZS EV", "make": "MG", "type": "Electric", "price": 8200000, "image": "NORA-Micro-Electric-Car.webp"},
+  {"id": 16, "name": "Toyota Camry", "make": "Toyota", "type": "Hybrid", "price": 14500000, "image": "images.jpeg"},
+  {"id": 17, "name": "Suzuki Swift", "make": "Suzuki", "type": "Petrol", "price": 4300000, "image": "images.jpeg"},
+  {"id": 18, "name": "BYD Atto 3", "make": "BYD", "type": "Electric", "price": 8800000, "image": "NORA-Micro-Electric-Car.webp"},
+  {"id": 19, "name": "Honda Accord", "make": "Honda", "type": "Hybrid", "price": 13900000, "image": "images.jpeg"},
+  {"id": 20, "name": "Toyota Fortuner", "make": "Toyota", "type": "Petrol", "price": 16500000, "image": "images.jpeg"}
+]

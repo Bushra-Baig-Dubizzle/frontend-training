@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Search</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <h1>Car Search</h1>
+    </header>
+
+    <main class="container">
+      <form class="filter-form" id="filterForm">
+        <label for="make">Make:</label>
+        <input type="text" id="make" placeholder="e.g. Honda" />
+
+        <label for="sort">Sort by price:</label>
+        <select id="sort">
+          <option value="">Default</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+      </form>
+
+      <p id="resultsMessage" aria-live="polite"></p>
+
+      <div class="car-listings" id="carListings"></div>
+    </main>
+  </body>
+</html>
