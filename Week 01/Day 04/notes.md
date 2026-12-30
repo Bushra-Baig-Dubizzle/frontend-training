@@ -95,9 +95,8 @@ document.body.appendChild(card);
 
 <!-- =========================== -->
 
-
-
 JS
+
 ```
 
 <!DOCTYPE html>
@@ -175,11 +174,83 @@ JS
 
 <!-- =========================== -->
 
-<!-- =========================== -->
+1. Bubbling (Bottom → Up)
+   Most commonly used
+   When you click a child element, the event travels upwards from the child to its parents.
+
+Example:
+
+```
+<form onclick="alert('FORM')">
+  <div onclick="alert('DIV')">
+    <p onclick="alert('P')">Click me</p>
+  </div>
+</form>
+```
+
+If you click P, the order is:
+
+1. P (child)
+
+2. DIV (parent)
+
+3. FORM (grandparent)
+
+Remember: Child → Parent → Grandparent.
 
 <!-- =========================== -->
 
+2. Capturing (Top → Down)
+   Capturing is the opposite of bubbling.
+
+The event travels from the outermost parent down to the element you clicked.
+
+To enable capturing, use the third argument of addEventListener():
+element.addEventListener("click", handler, true);
+
+Example:
+
+```
+<form onclick="alert('FORM')">
+  <div onclick="alert('DIV')">
+    <p onclick="alert('P')">Click me</p>
+  </div>
+</form>
+```
+
+and
+
+```
+form.addEventListener("click", () => {
+  console.log("FORM");
+}, true);
+
+div.addEventListener("click", () => {
+  console.log("DIV");
+}, true);
+
+p.addEventListener("click", () => {
+  console.log("P");
+}, true);
+```
+
+If you click P, the order is:
+
+1. FORM
+2. DIV
+3. P
+Remember: Parent → Child → Target.
 <!-- =========================== -->
+
+Property Meaning
+event.target The actual element clicked
+event.currentTarget The element whose event handler is currently running
+this Usually the same as event.currentTarget in a normal function handler
+
+<!-- =========================== -->
+
+stopPropagation() Stops the event from travelling to parent elements
+stopImmediatePropagation() Stops propagation AND other handlers on the same element
 
 <!-- =========================== -->
 
